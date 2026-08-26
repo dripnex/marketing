@@ -10,11 +10,11 @@ export default function HomePage() {
       <section className="mx-auto max-w-3xl px-5 pt-32 pb-16 sm:pt-40 sm:pb-20">
         <HeroKicker />
         <h1 className="mt-5 font-serif text-[clamp(2.6rem,7vw,4.4rem)] font-medium leading-[1.05] tracking-[-0.03em] text-text-primary">
-          Your Markdown, on your machine.
+          The hackable AI note taker.
         </h1>
         <p className="mt-6 max-w-[38ch] text-[17px] leading-relaxed text-text-secondary">
-          A desktop editor for notes that stay files. GitHub Flavored Markdown, local-first, offline
-          by default. The editor is the product — not a cloud notebook you have to keep.
+          Messy input in. A note you&apos;d send, not a dump of the model. SQLite on this machine.
+          Packs are git repos you own.
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
           <Link
@@ -48,11 +48,11 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-3xl border-t border-white/[0.06] px-5 py-24">
         <h2 className="max-w-[16ch] font-serif text-[clamp(1.8rem,4vw,2.6rem)] leading-[1.15] tracking-[-0.02em] text-text-primary">
-          Same editor. Then it lives on your machine.
+          The demo above. The product is the desktop app.
         </h2>
         <p className="mt-5 max-w-[42ch] text-[15px] leading-relaxed text-text-secondary">
-          The window above is Dripnex. Download the desktop app when you want the files next to
-          everything else you already keep. Sync if you want it. Don&apos;t if you don&apos;t.
+          Sign in once. Notes live in SQLite on this machine. Sync when other surfaces ship.
+          Don&apos;t Sync is valid.
         </p>
         <Link
           href="/download"

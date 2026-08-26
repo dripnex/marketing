@@ -5,7 +5,7 @@ import FaqAccordion from '@/components/FaqAccordion';
 
 export const metadata: Metadata = {
   title: 'FAQ — Dripnex',
-  description: 'Frequently asked questions about Dripnex.',
+  description: 'What Dripnex is: a hackable AI note taker.',
 };
 
 export default function FaqPage() {
@@ -20,22 +20,22 @@ export default function FaqPage() {
         {
           question: 'What is Dripnex?',
           answer:
-            'Dripnex is a desktop Markdown notetaker. Notes live in a local SQLite database as Markdown. An account is required. Don\'t Sync is a valid choice — cloud sync is optional and end-to-end encrypted.',
+            'Dripnex is a hackable AI note taker. Messy input in. A note you’d send, not a dump of the model. Notes live in SQLite on this machine. Packs are git repos you own. An account is required. Don’t Sync is valid — cloud sync is optional and end-to-end encrypted.',
         },
         {
           question: 'Is my data stored in the cloud?',
           answer:
-            'By default, no. Notes stay on your machine. If you turn on sync, only encrypted blobs go to api.dripnex.app. We cannot read the contents.',
+            'Not by default. Notes live in local SQLite. If you turn on sync, only encrypted blobs go to api.dripnex.app. We cannot read the contents.',
         },
         {
           question: 'Does Dripnex work offline?',
           answer:
-            'Yes. Reading and writing notes works offline. Sign-in, license checks, and optional sync need the network.',
+            'After you sign in, yes. Reading and writing notes works offline. Sign-in, license checks, and optional sync need the network.',
         },
         {
           question: 'What file format does Dripnex use?',
           answer:
-            'Note bodies are standard Markdown stored in local SQLite. You can export Markdown any time and open it in another editor.',
+            'The store is SQLite. Note bodies are Markdown inside that database. Export to Markdown is portability, not the native format.',
         },
       ],
     },
@@ -54,12 +54,12 @@ export default function FaqPage() {
         {
           question: 'Can I use plugins?',
           answer:
-            'Built-in plugins ship with the app (Mermaid, Vim, KaTeX, tables). There is no third-party plugin marketplace in v1.',
+            'A plugin or theme is its own git repo. Install from Settings → Plugins → Install / Other package, or Settings → Themes (Available). There is no public marketplace. Developers pack a GitHub Release tarball — see developers.dripnex.app.',
         },
         {
           question: 'Does Dripnex have AI features?',
           answer:
-            'Yes, on the desktop. AI talks to the provider you configure (local Ollama or your own API key). Notes are not sent to Dripnex servers for generation.',
+            'The product is an AI note taker. On the desktop, AI talks to the provider you configure (local Ollama or your own API key). Notes are not sent to Dripnex servers for generation.',
         },
       ],
     },
@@ -73,7 +73,7 @@ export default function FaqPage() {
         { question: 'Is there a free tier?', answer: guarantees.freeTierForever.description },
         {
           question: 'Can I try Pro before subscribing?',
-          answer: `Yes! ${trialDescription}. No credit card needed.`,
+          answer: `Yes. ${trialDescription}. No credit card needed.`,
         },
         { question: 'What about refunds?', answer: guarantees.refund.description },
         { question: 'Can I cancel anytime?', answer: guarantees.cancelAnytime.description },
@@ -89,7 +89,7 @@ export default function FaqPage() {
         {
           question: 'Can I export my data?',
           answer:
-            'Yes. Export notes as Markdown. The local database is also on your disk if you want a raw backup.',
+            'Yes. Export notes as Markdown. The local SQLite database is also on your disk if you want a raw backup.',
         },
         {
           question: 'What if Dripnex stops being developed?',
@@ -98,7 +98,7 @@ export default function FaqPage() {
         {
           question: 'Is the source code available?',
           answer:
-            'Yes, the source is available on GitHub for transparency. The license is source-available, not open-source.',
+            'The open-source core is dripnex/readide: parsing, storage, wikilinks, plugins. The desktop app is source-available on GitHub.',
         },
       ],
     },
@@ -112,7 +112,7 @@ export default function FaqPage() {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight mb-4">
             Frequently asked <span className="text-accent">questions</span>
           </h1>
-          <p className="text-lg text-text-secondary">Everything you need to know about Dripnex.</p>
+          <p className="text-lg text-text-secondary">The hackable AI note taker, in short answers.</p>
         </header>
 
         <FaqAccordion categories={faqs} />

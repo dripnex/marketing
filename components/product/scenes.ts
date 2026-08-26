@@ -35,7 +35,7 @@ export const features: FeatureScene[] = [
   {
     id: 'outline',
     label: 'Outline',
-    hint: 'Headings come from the file. Click one to jump.',
+    hint: 'Headings come from the note. Click one to jump.',
     noteId: 'outline',
     mode: 'editor',
     outline: true,
@@ -51,7 +51,7 @@ export const features: FeatureScene[] = [
   {
     id: 'tasks',
     label: 'Tasks',
-    hint: 'Check a box — it writes `- [x]` back into the file.',
+    hint: 'Check a box — it writes `- [x]` back into the note.',
     noteId: 'tasks',
     mode: 'split',
     outline: false,
@@ -90,7 +90,7 @@ export const seedNotes: DemoNote[] = [
     tags: ['welcome'],
     content: `# Welcome
 
-This is the same Markdown editor. Type \`/\` on the next line.
+This is the editor. Type \`/\` on the next line.
 
 `,
   },
@@ -115,13 +115,13 @@ Promote with a merge commit, never squash. Squashing detaches the branches.
 
 ## Tag
 
-The signed build comes from the tag. The notes stay \`.md\` either way.
+The signed build comes from the tag. Export Markdown if you want a file.
 
 ## After
 
 - Write What’s New before the promotion PR
 - Desktop is the product
-- This site is a window onto the same Markdown
+- This site is a window onto the same editor
 `,
   },
   {
@@ -137,7 +137,7 @@ The signed build comes from the tag. The notes stay \`.md\` either way.
 > Slash inserts these. They are GitHub-flavored Markdown, not a custom format.
 
 > [!TIP]
-> Select a heading in the outline to jump. The file is the source of truth.
+> Select a heading in the outline to jump. SQLite is the source of truth.
 
 > [!WARNING]
 > Do not invent a format that only we can read.
@@ -155,14 +155,14 @@ The signed build comes from the tag. The notes stay \`.md\` either way.
     tags: ['daily'],
     content: `# Tuesday
 
-Local files. Standard Markdown.
+SQLite on this machine. Markdown when you export.
 
 - [x] Write the note
-- [x] Leave it on disk
+- [x] Leave it in SQLite
 - [ ] Download the app
 - [ ] Set up a passphrase if you want sync
 
-If the app disappears, the files do not.
+The store is the database. Export is portability.
 `,
   },
   {
@@ -174,17 +174,16 @@ If the app disappears, the files do not.
     tags: ['architecture'],
     content: `# Note path
 
-The file is the source of truth. SQLite is an index.
+SQLite is the source of truth. Markdown is how you export.
 
 \`\`\`mermaid
 flowchart LR
-  disk[".md on disk"] --> editor[Editor]
-  editor --> disk
-  disk --> index[SQLite]
-  index --> search[Search]
+  editor[Editor] --> sqlite[SQLite]
+  sqlite --> editor
+  sqlite --> export[Markdown export]
 \`\`\`
 
-Rebuild the index from the files. Never the other way around.
+The store should not wait on surfaces that are not shipping.
 `,
   },
   {
@@ -196,9 +195,9 @@ Rebuild the index from the files. Never the other way around.
     tags: ['search', 'sqlite'],
     content: `# Local search notes
 
-SQLite is an index, not the source of truth.
+SQLite is the store, not an index of files.
 
-If the database goes away, rebuild it from the files.
+Export Markdown when you want a file.
 Do not invent a format that only we can read.
 
 See [[How a release goes out]] for the ship path.

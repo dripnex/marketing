@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { DOCS_URL, URLS } from '@/lib/config';
+import { DEVELOPERS_URL, DOCS_URL, URLS } from '@/lib/config';
 
 type FooterLink = { label: string; href: string; external?: boolean };
 
@@ -19,6 +19,7 @@ const columns: { title: string; links: FooterLink[] }[] = [
     title: 'Notes',
     links: [
       { label: 'Docs', href: DOCS_URL, external: true },
+      { label: 'Developers', href: DEVELOPERS_URL, external: true },
       { label: 'What’s New', href: '/changelog' },
       { label: 'Philosophy', href: '/philosophy' },
       { label: 'FAQ', href: '/faq' },
@@ -46,7 +47,7 @@ export default function Footer() {
               <span className="font-mono text-sm text-text-primary">dripnex.</span>
             </Link>
             <p className="mt-3 max-w-[16rem] text-[13px] leading-relaxed text-text-muted">
-              Local files. Standard Markdown. Offline first.
+              The hackable AI note taker.
             </p>
           </div>
           {columns.map(column => (

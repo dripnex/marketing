@@ -31,7 +31,7 @@ export const demoSlides: DemoSlide[] = [
       { type: 'type', text: '/task' },
       { type: 'wait', ms: 1000 },
       { type: 'slash' },
-      { type: 'type', text: 'Keep the note as a file\n' },
+      { type: 'type', text: 'A note you’d send\n' },
       { type: 'wait', ms: 3200 },
     ],
   },
@@ -70,7 +70,7 @@ Promote with a merge commit, never squash.
       { type: 'type', text: '/note' },
       { type: 'wait', ms: 1000 },
       { type: 'slash' },
-      { type: 'type', text: 'Slash inserts these. They stay in the file.\n\n' },
+      { type: 'type', text: 'Slash inserts these. They stay in the note.\n\n' },
       { type: 'type', text: '/warn' },
       { type: 'wait', ms: 1000 },
       { type: 'slash' },
@@ -82,10 +82,10 @@ Promote with a merge commit, never squash.
   },
   {
     id: 'tasks',
-    caption: 'A checkbox writes `- [x]` back into the file.',
+    caption: 'A checkbox writes `- [x]` back into the note.',
     seed: `# Tuesday
 
-Local files. Standard Markdown.
+SQLite on this machine.
 
 - [x] Write the note
 - [ ] Download the app
@@ -104,7 +104,7 @@ Local files. Standard Markdown.
     caption: 'A mermaid fence is the diagram — not a screenshot.',
     seed: `# Note path
 
-The file is the source of truth.
+SQLite is the source of truth.
 
 `,
     actions: [
@@ -115,10 +115,9 @@ The file is the source of truth.
       {
         type: 'type',
         text: `flowchart LR
-  disk[".md on disk"] --> editor[Editor]
-  editor --> disk
-  disk --> index[SQLite]
-  index --> search[Search]
+  editor[Editor] --> sqlite[SQLite]
+  sqlite --> editor
+  sqlite --> export[Markdown export]
 `,
       },
       { type: 'type', text: '```\n' },
@@ -132,9 +131,9 @@ The file is the source of truth.
     caption: 'A note lives in one notebook. Wikilinks open another note.',
     seed: `# Local search notes
 
-SQLite is an index, not the source of truth.
+SQLite is the store, not an index of files.
 
-If the database goes away, rebuild it from the files.
+Export Markdown when you want a file.
 
 See [[How a release goes out]] for the ship path.
 `,

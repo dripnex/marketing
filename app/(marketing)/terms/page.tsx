@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: 'Terms of Service for Dripnex software.',
 };
 
-const lastUpdated = 'January 2026';
+const lastUpdated = 'August 2026';
 
 const sections = [
   {
@@ -30,12 +30,12 @@ const sections = [
     content: [
       'Free tier includes all core features and receives updates indefinitely.',
       'Pro subscription is billed monthly or annually. Cancel anytime through your account.',
-      'Upon cancellation, you retain access to Free tier features and all your local files.',
+      'Upon cancellation, you retain access to Free tier features and all your local notes.',
     ],
     list: [
       'Free tier receives ongoing updates and improvements',
       'Pro features require an active subscription',
-      'Your notes are local files you always control',
+      'Your notes live in a local SQLite database you control',
     ],
   },
   {
@@ -53,7 +53,7 @@ const sections = [
     title: 'Intellectual Property',
     content: [
       'Dripnex and its original content, features, and functionality are owned by Dripnex and are protected by international copyright, trademark, and other intellectual property laws.',
-      'Your content (notes, files, etc.) remains entirely yours. We claim no ownership or rights to anything you create.',
+      'Your notes remain entirely yours. We claim no ownership or rights to anything you create.',
     ],
   },
   {
@@ -61,7 +61,7 @@ const sections = [
     content: [
       'Dripnex is provided "as is" and "as available" without warranties of any kind, either express or implied.',
       'We do not warrant that the software will be uninterrupted, error-free, or completely secure.',
-      'You are responsible for backing up your data. While Dripnex stores files locally in standard formats, we recommend regular backups of important content.',
+      'You are responsible for backing up your data. While Dripnex stores notes in a local SQLite database, we recommend regular backups of important content.',
     ],
   },
   {
@@ -88,7 +88,7 @@ const sections = [
     title: 'Termination',
     content: [
       'We reserve the right to terminate or suspend your license immediately, without prior notice, for conduct that we believe violates these terms or is harmful to other users or to us.',
-      'Upon termination, your right to use the software ceases, but your existing files remain yours (they are standard Markdown files on your device).',
+      'Upon termination, your right to use the software ceases, but your existing notes remain yours (they live in a local SQLite database; you can export them as Markdown).',
     ],
   },
   {
@@ -135,8 +135,8 @@ export default function TermsPage() {
               TL;DR
             </span>
             <p className="text-base text-text-secondary leading-7 m-0">
-              Free tier forever. Pro subscription for sync and advanced features. Your files are
-              always yours. Cancel anytime.
+              Free tier forever. Pro subscription for sync and advanced features. Your notes stay
+              on this machine. Cancel anytime.
             </p>
           </div>
         </div>

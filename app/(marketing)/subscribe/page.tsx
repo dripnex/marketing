@@ -5,7 +5,7 @@ import SubscribeFlow from '@/components/SubscribeFlow';
 export const metadata: Metadata = {
   title: 'Get Dripnex Pro',
   description:
-    'Start your free trial of Dripnex Pro with cloud sync, backlinks, and advanced features.',
+    'Start a Pro trial. Sync and extras. Same SQLite store.',
 };
 
 export default function SubscribePage() {
