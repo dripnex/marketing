@@ -166,7 +166,7 @@ export default function PluginFilter({ plugins }: PluginFilterProps) {
                       </span>
                     ) : (
                       <span className="shrink-0 rounded bg-white/8 px-1.5 py-0.5 text-[10px] font-medium text-[#a1a1aa]">
-                        Community
+                        Satellite
                       </span>
                     )}
                   </div>
