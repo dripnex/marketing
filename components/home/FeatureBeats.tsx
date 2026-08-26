@@ -1,29 +1,29 @@
 'use client';
 
-import { CloudOff, File, FileText, HardDrive, Package, Puzzle } from 'lucide';
+import { Database, HardDrive, Package, PenLine, Puzzle, Sparkles } from 'lucide';
 import { CyclingMorphIcon } from '@/components/icons/CyclingMorphIcon';
 
 const beats = [
   {
     kicker: '01',
-    title: 'The file is the note',
-    body: 'GitHub Flavored Markdown on disk. SQLite is an index, not a vault. If the app goes away, the notes do not.',
-    from: FileText,
-    to: File,
+    title: 'A note you’d send',
+    body: 'Messy input in. The product is an AI note taker. What you keep is a document a person will send — not a dump of the model.',
+    from: Sparkles,
+    to: PenLine,
   },
   {
     kicker: '02',
-    title: 'Offline is the default',
-    body: "Don't Sync is a valid choice. Sync is optional, end-to-end, and never the source of truth. You write locally first.",
-    from: CloudOff,
-    to: HardDrive,
+    title: 'Packs are repos you own',
+    body: 'init.js, styles.css, keybindings.json. A plugin or theme is its own git repo. Install from Settings. There is no public marketplace.',
+    from: Puzzle,
+    to: Package,
   },
   {
     kicker: '03',
-    title: 'Hackable on purpose',
-    body: 'Official packs — Mermaid, Vim, KaTeX, tables — not a marketplace. init.js, styles.css, keybindings.json when you want more.',
-    from: Puzzle,
-    to: Package,
+    title: 'SQLite on this machine',
+    body: 'The store is a local database. Markdown is how a note looks, and how you export. Sync comes when other surfaces ship.',
+    from: HardDrive,
+    to: Database,
   },
 ] as const;
 

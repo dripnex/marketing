@@ -25,7 +25,7 @@ import {
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: 'Free for the core editor. Pro is sync and extras, not the notes.',
+  description: 'The hackable AI note taker. Pro is sync and extras. Same SQLite store.',
 };
 
 export default function PricingPage() {
@@ -56,8 +56,7 @@ export default function PricingPage() {
             <span className="text-accent">Pro when you need it.</span>
           </h1>
           <p className="text-lg text-text-secondary max-w-[540px] mx-auto">
-            Start with the free tier -- it does a lot. Upgrade to Pro when you want sync, graph
-            view, and all the extras.
+            The AI note taker is free on this machine. Pro is sync and extras. Same store.
           </p>
         </header>
 

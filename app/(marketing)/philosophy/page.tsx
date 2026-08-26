@@ -4,61 +4,59 @@ import { Check } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Philosophy — Dripnex',
-  description: 'Why Dripnex refuses to become a platform.',
+  description:
+    'SQLite is the source of truth. Plain files are easy to romanticize. Dripnex is a hackable AI note taker.',
 };
 
 const sections = [
   {
-    title: 'The pattern',
-    highlight: 'Every successful note app follows the same arc.',
+    title: 'Problem',
+    highlight: 'Notes sit in a vendor cloud, or in a folder with no path to other surfaces.',
     content: [
-      'It starts simple. Then it adds sync. Then it adds extensibility — not as optional tools, but as dependencies. Eventually, the app becomes a platform.',
-      'Somewhere along the way, exports break. Incentives shift. Trust erodes.',
-      'Dripnex was built to avoid that cycle.',
+      'Capture, write, and send usually live in three tools. The last mile is a dump of the model.',
+      'The store has to work on this machine today. Sync later, without rewriting the product.',
     ],
   },
   {
-    title: 'Growth changes incentives',
-    highlight: "This isn't malice. It's gravity.",
+    title: 'What it is',
+    highlight: 'An AI note taker.',
     content: [
-      'Growth demands features.',
-      'Features demand infrastructure.',
-      'Infrastructure demands revenue.',
-      'Revenue demands lock-in.',
-      'The only way to escape it is to stop optimizing for growth.',
+      'Messy input in. A note you’d send, not a dump of the model.',
+      'Split source and preview. Notebooks, tags, tasks, an outline, a command palette.',
+      'Storage is SQLite — local today, so the same notes can sync when other surfaces ship.',
+      'The open-source core lives in dripnex/readide: parsing, storage, wikilinks, plugins.',
     ],
   },
   {
-    title: 'Our constraint',
-    highlight: 'Dripnex is constrained by design.',
-    content: [],
+    title: 'One hard decision',
+    highlight: 'SQLite is the source of truth.',
+    content: [
+      'Plain files are easy to romanticize.',
+      'A local database is what you can sync later without a migration story. The other surfaces are not shipping yet. The store should not wait on them.',
+      'Markdown is how a note looks, and how you export. It is not the store.',
+    ],
+  },
+  {
+    title: 'Hackable',
+    highlight: 'A pack is a git repo you own.',
+    content: [
+      'init.js, styles.css, keybindings.json. A plugin or theme is its own repository. Version is the git tag. The artifact is a GitHub Release tarball.',
+    ],
     list: [
-      'No servers to maintain',
-      'No ecosystem that your notes depend on',
-      'No dependency graph outside your disk',
+      'Settings → Plugins → Install / Other package',
+      'Settings → Themes (Available)',
+      'Palettes are satellites. There is no official theme set.',
     ],
-    footer:
-      "After you sign in, the app works offline. Your files are standard Markdown. If we disappear tomorrow, your notes don't.",
+    footer: 'There is no public marketplace. You do not publish to Dripnex.',
   },
   {
-    title: 'The trade',
-    highlight: "Dripnex is not ambitious software. It's careful software.",
+    title: 'After sign-in',
+    highlight: 'First launch is login.',
     content: [
-      'We optimize for decades, not quarters.',
-      'We ship less, not more.',
-      'We say no by default.',
+      'Offline and Don’t Sync come after that. Don’t Sync is valid.',
+      'Sync is optional and end-to-end. The store stays on this machine until other surfaces ship.',
     ],
-  },
-  {
-    title: 'Features that are allowed',
-    highlight: "We're not against features. We're against features that create dependencies.",
-    content: [],
-    list: [
-      'Backlinks — computed from your files',
-      'Search — an index rebuilt from your files',
-      'Graph view — visualization, not storage',
-    ],
-    footer: "The rule: if deleting our database doesn't lose your data, the feature is allowed.",
+    footer: 'An account is required. There is no path that opens the app without signing in.',
   },
 ];
 
@@ -67,14 +65,14 @@ export default function PhilosophyPage() {
     <section className="relative pt-32 sm:pt-40 pb-24 px-4 sm:px-6">
       <div className="relative max-w-5xl mx-auto z-10">
         <header className="text-center mb-16 md:mb-20">
-          <span className="section-label">Our Philosophy</span>
+          <span className="section-label">Philosophy</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight mb-6">
-            Why Dripnex refuses to
+            One store.
             <br />
-            <span className="gradient-text">become a platform</span>
+            <span className="gradient-text">A note you’d send.</span>
           </h1>
           <p className="text-lg text-text-secondary max-w-[50ch] mx-auto leading-relaxed">
-            A manifesto for software that respects your files, your time, and your trust.
+            Problem. What it is. One hard decision.
           </p>
         </header>
 
@@ -122,22 +120,16 @@ export default function PhilosophyPage() {
               </div>
               {i === 2 && (
                 <div className="mt-6 rounded-xl bg-inset border border-border p-6 font-mono text-sm leading-relaxed">
-                  <div className="text-text-muted mb-2">
-                    {'// What happens when you delete Dripnex:'}
-                  </div>
-                  <div className="text-text-secondary">~/notes/</div>
-                  <div className="text-text-secondary pl-4">
-                    project.md <span className="text-emerald-400">&larr; still here</span>
-                  </div>
-                  <div className="text-text-secondary pl-4">
-                    ideas.md <span className="text-emerald-400">&larr; still here</span>
-                  </div>
-                  <div className="text-text-secondary pl-4">
-                    journal/ <span className="text-emerald-400">&larr; still here</span>
-                  </div>
-                  <div className="text-text-muted mt-2">
-                    {'// Your files never depended on us.'}
-                  </div>
+                  <div className="text-text-muted mb-2">{'// Store'}</div>
+                  <div className="text-text-secondary">SQLite on this machine</div>
+                  <div className="text-text-muted mt-4 mb-2">{'// Portability'}</div>
+                  <div className="text-text-secondary">Export Markdown</div>
+                  <div className="text-text-muted mt-4 mb-2">{'// Packs'}</div>
+                  <div className="text-text-secondary">dripnex/plugin-*</div>
+                  <div className="text-text-secondary">dripnex/theme-*</div>
+                  <div className="text-text-secondary">{'{id}-{version}.tar.gz'}</div>
+                  <div className="text-text-muted mt-4 mb-2">{'// Core'}</div>
+                  <div className="text-text-secondary">github.com/dripnex/readide</div>
                 </div>
               )}
             </section>
@@ -145,18 +137,16 @@ export default function PhilosophyPage() {
         </article>
 
         <footer className="mt-16 text-center">
-          <h3 className="text-2xl font-bold text-text-primary mb-3">
-            Ready to try software that respects your files?
-          </h3>
+          <h3 className="text-2xl font-bold text-text-primary mb-3">Download the desktop app.</h3>
           <p className="text-base text-text-secondary mb-8 max-w-[44ch] mx-auto">
-            Download for free. Sign in once, then work offline. Don&apos;t Sync is valid.
+            Sign in once. Then work offline. Don&apos;t Sync is valid.
           </p>
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Link
               href="/download"
               className="inline-flex items-center gap-3 rounded-lg bg-accent px-7 py-3.5 text-base font-medium text-white hover:bg-accent-hover"
             >
-              Download Free
+              Download
             </Link>
             <Link
               href="/"

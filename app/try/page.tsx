@@ -4,7 +4,8 @@ import ProductPlayground from '@/components/product/ProductPlayground';
 
 export const metadata: Metadata = {
   title: 'Try Dripnex',
-  description: 'The Dripnex editor, in the browser. Same Markdown. Download to keep files on disk.',
+  description:
+    'The Dripnex editor in the browser. Download the desktop app for SQLite on this machine.',
 };
 
 export default function TryPage() {

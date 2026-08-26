@@ -12,7 +12,7 @@ const config = getProductConfig();
 
 export const metadata: Metadata = {
   title: 'Download — Dripnex',
-  description: `Download Dripnex for macOS, Windows, or Linux. Try free for ${config.trialDays} days.`,
+  description: `The hackable AI note taker. Download for macOS, Windows, or Linux. Try free for ${config.trialDays} days.`,
 };
 
 function primaryLabel(asset: PlatformAsset): string {
@@ -52,8 +52,8 @@ export default async function DownloadPage() {
           {isReleased ? (
             <>
               <p className="text-lg text-text-secondary mb-5">
-                Try free for {config.trialDays} days. Sign in once, then work offline. Don&apos;t
-                Sync is valid.
+                The hackable AI note taker. Sign in once, then work offline. Don&apos;t Sync is
+                valid. Try Pro free for {config.trialDays} days.
               </p>
               <div className="flex items-center justify-center gap-3 flex-wrap">
                 <span className="inline-flex items-center px-5 py-2 font-mono text-sm font-semibold rounded-full bg-accent/10 border border-accent/20 text-accent">

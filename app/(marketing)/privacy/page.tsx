@@ -4,7 +4,7 @@ import { Shield, Check, ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Dripnex',
-  description: 'How Dripnex protects your privacy. Your notes stay on your device.',
+  description: 'How Dripnex protects your privacy. Notes live in SQLite on your device.',
 };
 
 const lastUpdated = 'August 2026';

@@ -1,9 +1,12 @@
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://dripnex.app';
-export const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL ?? 'https://dripnex-docs.pages.dev';
+export const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL ?? 'https://docs.dripnex.app';
+export const DEVELOPERS_URL =
+  process.env.NEXT_PUBLIC_DEVELOPERS_URL ?? 'https://developers.dripnex.app';
 
 export const URLS = {
   website: SITE_URL,
   docs: DOCS_URL,
+  developers: DEVELOPERS_URL,
   pricing: `${SITE_URL}/pricing`,
   download: `${SITE_URL}/download`,
   faq: `${SITE_URL}/faq`,
@@ -49,20 +52,20 @@ export function getProductConfig(): ProductConfig {
     plans: {
       free: {
         name: 'Free',
-        description: 'Perfect for personal note-taking',
+        description: 'The AI note taker on this machine',
         features: [
           'Unlimited local notes',
-          'Full markdown editor',
-          'Export to markdown',
+          'Split source and preview',
+          'Export to Markdown',
           'Import from folder',
           'Basic search',
           'Works offline after sign-in',
-          "Don't Sync — files stay on disk",
+          "Don't Sync — SQLite stays on this machine",
         ],
       },
       pro: {
         name: 'Pro',
-        description: 'For power users who want sync and advanced features',
+        description: 'Sync and extras. Same store.',
         features: [
           'Everything in Free',
           'Cloud sync across devices',
@@ -84,7 +87,7 @@ export function getProductConfig(): ProductConfig {
     },
     guarantees: {
       refund: { description: '14-day money-back guarantee, no questions asked' },
-      noLockIn: { description: 'Export anytime. Your notes are standard Markdown.' },
+      noLockIn: { description: 'Export to Markdown anytime. SQLite is the store.' },
       freeTierForever: { description: 'Free tier works forever. No tricks, no time limits.' },
       cancelAnytime: { description: 'Cancel your Pro subscription anytime. Keep using Free.' },
     },

@@ -142,8 +142,8 @@ export default function PluginFilter({ plugins }: PluginFilterProps) {
       >
         {filteredPlugins.map(plugin => {
           const installCmd = plugin.builtin
-            ? 'ships in the app'
-            : `dripnex-plugin install ${plugin.repository ?? plugin.id}`;
+            ? 'Ships in the app'
+            : plugin.repository ?? plugin.id;
 
           return (
             <div
@@ -187,7 +187,7 @@ export default function PluginFilter({ plugins }: PluginFilterProps) {
                 <button
                   type="button"
                   className="absolute top-1.5 right-1.5 rounded-md bg-white/5 p-1 text-[#71717a] opacity-0 transition-opacity group-hover:opacity-100 hover:text-white focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  aria-label={`Copy install command for ${plugin.name}`}
+                  aria-label={`Copy package spec for ${plugin.name}`}
                   onClick={() => {
                     void navigator.clipboard.writeText(installCmd);
                   }}
@@ -229,9 +229,6 @@ export default function PluginFilter({ plugins }: PluginFilterProps) {
       {/* Empty state */}
       {filteredPlugins.length === 0 && (
         <div className="glass-card p-12 text-center">
-          <div className="mb-3 text-4xl" aria-hidden="true">
-            {search ? '\uD83D\uDD0D' : '\uD83D\uDCE6'}
-          </div>
           <p className="text-sm font-medium text-[#f4f4f5] mb-1">No plugins found</p>
           <p className="text-sm text-[#71717a]">
             {search ? (

@@ -1,2 +1,2 @@
-/docs https://dripnex-docs.pages.dev 301
-/docs/* https://dripnex-docs.pages.dev/:splat 301
+/docs https://docs.dripnex.app 301
+/docs/* https://docs.dripnex.app/:splat 301

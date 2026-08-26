@@ -1,6 +1,7 @@
 # Dripnex marketing
 
-Public site for [dripnex.app](https://dripnex.app). Next.js static export on Cloudflare Pages.
+Public site for [dripnex.app](https://dripnex.app). The hackable AI note taker.
+Next.js static export on Cloudflare Pages.
 
 Docs live in [`dripnex/docs-site`](https://github.com/dripnex/docs-site).
 
@@ -17,7 +18,7 @@ What’s New files live in `content/releases/vX.Y.Z.md`.
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://dripnex.app \
-NEXT_PUBLIC_DOCS_URL=https://dripnex-docs.pages.dev \
+NEXT_PUBLIC_DOCS_URL=https://docs.dripnex.app \
 pnpm deploy
 ```
 
