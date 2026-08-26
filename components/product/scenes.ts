@@ -59,7 +59,7 @@ export const features: FeatureScene[] = [
   {
     id: 'mermaid',
     label: 'Mermaid',
-    hint: 'A mermaid fence is the diagram — not a screenshot.',
+    hint: 'Insert a mermaid fence. Preview renders it.',
     noteId: 'mermaid',
     mode: 'editor',
     outline: false,

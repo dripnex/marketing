@@ -33,12 +33,15 @@ export default function PluginsPage() {
             You point at a repo you own. You do not publish to Dripnex.
           </p>
           <pre className="mt-5 overflow-x-auto rounded-md bg-white/[0.04] px-4 py-3 font-mono text-[13px] text-text-secondary">
-            {`dripnex/plugin-stamp
+            {`dripnex/plugin-vim
+dripnex/plugin-mermaid
+dripnex/plugin-math
+dripnex/plugin-stamp
 dripnex/theme-*
 {id}-{version}.tar.gz`}
           </pre>
           <p className="mt-4 text-[13px] text-text-muted">
-            First community plugin:{' '}
+            First satellite:{' '}
             <a
               href="https://github.com/dripnex/plugin-stamp"
               className="text-text-secondary underline-offset-4 hover:text-text-primary hover:underline"

@@ -101,7 +101,7 @@ SQLite on this machine.
   },
   {
     id: 'mermaid',
-    caption: 'A mermaid fence is the diagram — not a screenshot.',
+    caption: 'Insert a mermaid fence. Preview renders it.',
     seed: `# Note path
 
 SQLite is the source of truth.
