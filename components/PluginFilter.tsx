@@ -1,8 +1,21 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import {
+  Clock,
+  Copy,
+  GitBranch,
+  Link,
+  Puzzle,
+  Sigma,
+  Sparkles,
+  Table,
+  Terminal,
+  type LucideIcon,
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
 
-interface Plugin {
+export interface Plugin {
   id: string;
   name: string;
   description: string;
@@ -11,21 +24,48 @@ interface Plugin {
   category: string;
   icon: string;
   builtin: boolean;
+  role?: string;
   repository?: string;
   tags: string[];
-  downloads?: number;
 }
 
 interface PluginFilterProps {
   plugins: Plugin[];
 }
 
-type SortOption = 'popular' | 'newest' | 'name';
+type KindFilter = 'all' | 'builtin' | 'satellite';
+
+const ICONS: Record<string, LucideIcon> = {
+  sparkles: Sparkles,
+  'git-branch': GitBranch,
+  sigma: Sigma,
+  table: Table,
+  terminal: Terminal,
+  link: Link,
+  copy: Copy,
+  clock: Clock,
+};
+
+const KIND_CHIPS: { id: KindFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'builtin', label: 'Ships in the app' },
+  { id: 'satellite', label: 'Satellite' },
+];
+
+function matchesKind(plugin: Plugin, kind: KindFilter) {
+  if (kind === 'builtin') return plugin.builtin;
+  if (kind === 'satellite') return !plugin.builtin;
+  return true;
+}
+
+function githubUrl(repository: string) {
+  return `https://github.com/${repository}`;
+}
 
 export default function PluginFilter({ plugins }: PluginFilterProps) {
-  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [kind, setKind] = useState<KindFilter>('all');
   const [search, setSearch] = useState('');
-  const [sort, setSort] = useState<SortOption>('name');
 
   const categories = useMemo(() => {
     const cats = new Set(plugins.map(p => p.category));
@@ -33,36 +73,46 @@ export default function PluginFilter({ plugins }: PluginFilterProps) {
   }, [plugins]);
 
   const filteredPlugins = useMemo(() => {
-    let result = plugins;
+    const q = search.trim().toLowerCase();
 
-    if (activeCategory !== 'All') {
-      result = result.filter(p => p.category === activeCategory);
-    }
+    return plugins
+      .filter(plugin => matchesKind(plugin, kind))
+      .filter(plugin => (activeCategory === 'All' ? true : plugin.category === activeCategory))
+      .filter(plugin => {
+        if (!q) return true;
+        const hay = [
+          plugin.name,
+          plugin.description,
+          plugin.author,
+          plugin.repository ?? '',
+          plugin.id,
+          ...plugin.tags,
+        ]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      })
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [plugins, activeCategory, kind, search]);
 
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      result = result.filter(
-        p =>
-          p.name.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          p.tags.some(t => t.toLowerCase().includes(q))
-      );
-    }
-
-    return [...result].sort((a, b) => {
-      if (sort === 'popular') return (b.downloads ?? 0) - (a.downloads ?? 0);
-      if (sort === 'name') return a.name.localeCompare(b.name);
-      return 0;
-    });
-  }, [plugins, activeCategory, search, sort]);
+  const kindCounts = useMemo(
+    () => ({
+      all: plugins.length,
+      builtin: plugins.filter(p => p.builtin).length,
+      satellite: plugins.filter(p => !p.builtin).length,
+    }),
+    [plugins],
+  );
 
   return (
     <div>
-      {/* Search + Sort bar */}
-      <div className="mb-6 flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
+      <div className="mb-4">
+        <label htmlFor="plugin-search" className="sr-only">
+          Search plugins
+        </label>
+        <div className="relative">
           <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#71717a]"
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted"
             xmlns="http://www.w3.org/2000/svg"
             width="16"
             height="16"
@@ -72,32 +122,47 @@ export default function PluginFilter({ plugins }: PluginFilterProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
+            aria-hidden="true"
           >
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
           </svg>
           <input
-            type="text"
-            placeholder="Search plugins..."
+            id="plugin-search"
+            type="search"
+            placeholder="Search packs…"
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full rounded-lg border border-white/8 bg-surface px-3 py-2.5 pl-10 text-sm text-[#f4f4f5] placeholder-[#71717a] outline-none transition-colors focus:border-accent"
+            className="w-full rounded-md border border-white/[0.08] bg-surface px-3 py-2.5 pl-10 text-sm text-text-primary placeholder:text-text-muted outline-none transition-colors focus:border-accent"
           />
         </div>
-        <select
-          value={sort}
-          onChange={e => setSort(e.target.value as SortOption)}
-          className="rounded-lg border border-white/8 bg-surface px-3 py-2.5 text-sm text-[#a1a1aa] outline-none transition-colors focus:border-accent cursor-pointer"
-        >
-          <option value="name">Sort: A-Z</option>
-          <option value="popular">Sort: Popular</option>
-          <option value="newest">Sort: Newest</option>
-        </select>
       </div>
 
-      {/* Category filter buttons */}
       <div
-        className="mb-8 flex flex-wrap items-center gap-2"
+        className="mb-3 flex flex-wrap items-center gap-1.5"
+        role="radiogroup"
+        aria-label="Filter by how a pack ships"
+      >
+        {KIND_CHIPS.map(chip => {
+          const isActive = kind === chip.id;
+          return (
+            <button
+              key={chip.id}
+              type="button"
+              role="radio"
+              aria-checked={isActive}
+              onClick={() => setKind(chip.id)}
+              className={chipClass(isActive)}
+            >
+              {chip.label}
+              <span className={countClass(isActive)}>{kindCounts[chip.id]}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        className="mb-6 flex flex-wrap items-center gap-1.5"
         role="tablist"
         aria-label="Filter plugins by category"
       >
@@ -105,8 +170,8 @@ export default function PluginFilter({ plugins }: PluginFilterProps) {
           const isActive = activeCategory === category;
           const count =
             category === 'All'
-              ? plugins.length
-              : plugins.filter(p => p.category === category).length;
+              ? plugins.filter(p => matchesKind(p, kind)).length
+              : plugins.filter(p => p.category === category && matchesKind(p, kind)).length;
 
           return (
             <button
@@ -115,137 +180,127 @@ export default function PluginFilter({ plugins }: PluginFilterProps) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveCategory(category)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                isActive
-                  ? 'bg-accent text-white'
-                  : 'border border-white/8 bg-surface text-[#a1a1aa] hover:bg-white/5 hover:text-white'
-              }`}
+              className={chipClass(isActive)}
             >
               {category.charAt(0).toUpperCase() + category.slice(1)}
-              <span
-                className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-white/5 text-[#71717a]'
-                }`}
-              >
-                {count}
-              </span>
+              <span className={countClass(isActive)}>{count}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Plugin card grid */}
+      <p className="mb-3 font-mono text-[11px] text-text-muted">
+        {filteredPlugins.length === plugins.length
+          ? `${filteredPlugins.length} packs`
+          : `${filteredPlugins.length} of ${plugins.length} packs`}
+      </p>
+
       <div
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
         role="tabpanel"
         aria-label={`Plugins in ${activeCategory} category`}
       >
-        {filteredPlugins.map(plugin => {
-          const installCmd = plugin.builtin
-            ? 'Ships in the app'
-            : plugin.repository ?? plugin.id;
-
-          return (
-            <div
-              key={plugin.id}
-              className="glass-card overflow-hidden p-5 transition-colors hover:border-zinc-700"
-            >
-              <div className="mb-3 flex items-start gap-3">
-                <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-inset text-xl"
-                  aria-hidden="true"
-                >
-                  {plugin.icon}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <h3 className="truncate text-sm font-semibold text-[#f4f4f5]">{plugin.name}</h3>
-                    {plugin.builtin ? (
-                      <span className="shrink-0 rounded bg-accent/10 px-1.5 py-0.5 text-[10px] font-medium text-accent">
-                        Built-in
-                      </span>
-                    ) : (
-                      <span className="shrink-0 rounded bg-white/8 px-1.5 py-0.5 text-[10px] font-medium text-[#a1a1aa]">
-                        Satellite
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 truncate text-xs text-[#71717a]">
-                    by {plugin.author} &middot; <span className="font-mono">v{plugin.version}</span>
-                  </p>
-                </div>
-              </div>
-
-              <p className="mb-3 line-clamp-2 text-sm leading-relaxed text-[#a1a1aa]">
-                {plugin.description}
-              </p>
-
-              <div className="mb-3 group relative">
-                <pre className="rounded-lg bg-zinc-950 border border-white/6 px-3 py-2 text-xs font-mono text-[#a1a1aa] overflow-x-auto">
-                  <code>{installCmd}</code>
-                </pre>
-                <button
-                  type="button"
-                  className="absolute top-1.5 right-1.5 rounded-md bg-white/5 p-1 text-[#71717a] opacity-0 transition-opacity group-hover:opacity-100 hover:text-white focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  aria-label={`Copy package spec for ${plugin.name}`}
-                  onClick={() => {
-                    void navigator.clipboard.writeText(installCmd);
-                  }}
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                  </svg>
-                </button>
-              </div>
-
-              {plugin.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {plugin.tags.map(tag => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-inset px-2 py-0.5 text-[11px] text-[#71717a]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {filteredPlugins.map(plugin => (
+          <PluginCard key={plugin.id} plugin={plugin} />
+        ))}
       </div>
 
-      {/* Empty state */}
       {filteredPlugins.length === 0 && (
-        <div className="glass-card p-12 text-center">
-          <p className="text-sm font-medium text-[#f4f4f5] mb-1">No plugins found</p>
-          <p className="text-sm text-[#71717a]">
+        <div className="glass-card p-10 text-center">
+          <p className="mb-1 text-sm font-medium text-text-primary">No packs found</p>
+          <p className="text-sm text-text-muted">
             {search ? (
               <>
-                No plugins match &ldquo;<span className="font-medium text-accent">{search}</span>
-                &rdquo;. Try a different search term.
+                Nothing matches &ldquo;<span className="text-text-secondary">{search}</span>
+                &rdquo;.
               </>
             ) : (
-              <>
-                No plugins match the{' '}
-                <span className="font-medium text-accent">{activeCategory}</span> category. Try
-                selecting a different filter above.
-              </>
+              <>Try another filter.</>
             )}
           </p>
         </div>
       )}
     </div>
+  );
+}
+
+function PluginCard({ plugin }: { plugin: Plugin }) {
+  const Icon = ICONS[plugin.icon] ?? Puzzle;
+  const repo = plugin.repository;
+
+  return (
+    <article className="glass-card flex flex-col p-4 transition-colors hover:border-white/[0.14]">
+      <div className="flex items-start gap-3">
+        <span
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-inset text-accent"
+          aria-hidden="true"
+        >
+          <Icon size={18} strokeWidth={1.6} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h3 className="truncate text-[15px] font-medium leading-tight text-text-primary">
+              {plugin.name}
+            </h3>
+            {plugin.builtin ? (
+              <span className="shrink-0 rounded bg-accent/10 px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-accent">
+                Ships in the app
+              </span>
+            ) : (
+              <span className="shrink-0 rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium tracking-wide text-text-secondary">
+                Satellite
+              </span>
+            )}
+          </div>
+          <p className="mt-0.5 truncate text-[12px] text-text-muted">
+            by {plugin.author}
+            <span className="mx-1.5 text-white/20">·</span>
+            <span className="font-mono">v{plugin.version}</span>
+          </p>
+        </div>
+      </div>
+
+      <p className="mt-3 line-clamp-2 text-[13px] leading-relaxed text-text-secondary">
+        {plugin.description}
+      </p>
+
+      <div className="mt-auto pt-3">
+        {plugin.builtin ? (
+          <p className="text-[12px] text-text-muted">Already in the desktop app.</p>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            {repo ? (
+              <a
+                href={githubUrl(repo)}
+                className="truncate font-mono text-[12px] text-text-secondary underline-offset-4 hover:text-text-primary hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {repo}
+              </a>
+            ) : (
+              <span className="font-mono text-[12px] text-text-muted">{plugin.id}</span>
+            )}
+            <span className="shrink-0 text-[12px] text-text-muted">Install in Settings</span>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function chipClass(active: boolean) {
+  return cn(
+    'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+    active
+      ? 'border border-accent/25 bg-accent/10 text-accent'
+      : 'border border-white/[0.08] bg-surface text-text-muted hover:border-white/[0.14] hover:text-text-primary',
+  );
+}
+
+function countClass(active: boolean) {
+  return cn(
+    'rounded px-1 py-px font-mono text-[10px]',
+    active ? 'bg-accent/15 text-accent' : 'bg-white/[0.04] text-text-muted',
   );
 }
